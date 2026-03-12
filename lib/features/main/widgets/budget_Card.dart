@@ -1,10 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:tspendly/features/wallet/providers/wallet_provider.dart';
 
-class BudgetCard extends StatelessWidget {
+class BudgetCard extends ConsumerWidget {
   const BudgetCard({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final budgets = ref.watch(walletProvider);
+    final monthlyIncome = ref.watch(monthlyIncomeProvider);
+    
+    // Calculate totals
+    final totalSpent = budgets.fold<double>(0, (sum, budget) => sum + budget.spentAmount);
+    final remaining = monthlyIncome - totalSpent;
+    
     return Container(
       margin: const EdgeInsets.all(16),
       height: 220,
@@ -50,9 +59,9 @@ class BudgetCard extends StatelessWidget {
                     style: TextStyle(color: Colors.white70, fontSize: 16),
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    "\$132,000.00",
-                    style: TextStyle(
+                  Text(
+                    "\$${remaining.toStringAsFixed(2)}",
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 32,
                       fontWeight: FontWeight.bold,
@@ -64,13 +73,13 @@ class BudgetCard extends StatelessWidget {
                     children: [
                       Column(
                         children: [
-                          Text(
+                          const Text(
                             "Income",
                             style: TextStyle(fontSize: 14, color: Colors.white),
                           ),
                           Text(
-                            "\$1000000",
-                            style: TextStyle(
+                            "\$${monthlyIncome.toStringAsFixed(0)}",
+                            style: const TextStyle(
                               fontSize: 24,
                               color: Colors.white,
                               fontWeight: FontWeight.bold,
@@ -80,13 +89,13 @@ class BudgetCard extends StatelessWidget {
                       ),
                       Column(
                         children: [
-                          Text(
+                          const Text(
                             "Expenses",
                             style: TextStyle(fontSize: 14, color: Colors.white),
                           ),
                           Text(
-                            "\$100000",
-                            style: TextStyle(
+                            "\$${totalSpent.toStringAsFixed(0)}",
+                            style: const TextStyle(
                               fontSize: 24,
                               color: Colors.white,
                               fontWeight: FontWeight.bold,

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
-import 'package:go_router/go_router.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
 import 'package:tspendly/features/Profile/profile_screen.dart';
 import 'package:tspendly/features/Report/report_screen.dart';
 import 'package:tspendly/features/main/screens/home_screen.dart';
 import 'package:tspendly/features/wallet/screens/wallet_screen.dart';
+import 'package:tspendly/features/predictions/screens/future_insights_screen.dart';
 
 final navigationIndexProvider = StateProvider<int>((ref) => 0);
 
@@ -15,8 +15,9 @@ class Navbar extends ConsumerWidget {
   static final List<Widget> _widgetOptions = <Widget>[
     MainScreen(),
     WalletScreen(),
-    ProfileScreen(),
+    FutureInsightsScreen(),
     ReportScreen(),
+    ProfileScreen(),
   ];
 
   @override
@@ -39,16 +40,16 @@ class Navbar extends ConsumerWidget {
         ),
         child: Padding(
           padding: const EdgeInsetsGeometry.symmetric(
-            horizontal: 15,
+            horizontal: 8,
             vertical: 8,
           ),
           child: GNav(
-            gap: 8,
+            gap: 6,
             backgroundColor: Colors.white,
             tabBackgroundColor: Color(0xff397BBD),
             color: Colors.grey.shade500,
             activeColor: Colors.white,
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
             duration: Duration(milliseconds: 100),
             curve: Curves.linear,
             tabs: const [
@@ -57,25 +58,13 @@ class Navbar extends ConsumerWidget {
                 icon: Icons.account_balance_wallet_outlined,
                 text: 'Wallet',
               ),
+              GButton(icon: Icons.insights, text: 'Insights'),
               GButton(icon: Icons.pie_chart_outline, text: 'report'),
               GButton(icon: Icons.person_outline, text: 'profile'),
             ],
             selectedIndex: selectedindex,
             onTabChange: (index) {
-              switch (index) {
-                case 0:
-                  context.go('/home');
-                  break;
-                case 1:
-                  context.go('/wallet');
-                  break;
-                case 2:
-                  context.go('/report');
-                  break;
-                case 3:
-                  context.go('/profile');
-                  break;
-              }
+              ref.read(navigationIndexProvider.notifier).state = index;
             },
           ),
         ),

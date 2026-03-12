@@ -3,43 +3,58 @@ import 'package:flutter_riverpod/legacy.dart';
 import '../models/budget_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+/// Provider for monthly income
+final monthlyIncomeProvider = StateProvider<double>((ref) => 15000.0);
+
+/// Provider for wallet budgets
+final walletProvider = StateNotifierProvider<WalletNotifier, List<BudgetModel>>((ref) {
+  return WalletNotifier();
+});
+
 class WalletNotifier extends StateNotifier<List<BudgetModel>> {
   WalletNotifier()
     : super([
         BudgetModel(
           id: '1',
-          title: 'Education',
-          spentAmount: 0.0,
-          limitAmount: 12000.0,
-          icon: Icons.menu_book,
+          title: 'Food',
+          spentAmount: 1350.0,
+          limitAmount: 2000.0,
+          icon: Icons.restaurant,
         ),
         BudgetModel(
           id: '2',
-          title: 'Entertainment',
-          spentAmount: 100.0,
-          limitAmount: 1500.0,
-          icon: Icons.sports_esports,
+          title: 'Transportation',
+          spentAmount: 450.0,
+          limitAmount: 800.0,
+          icon: Icons.directions_car,
         ),
         BudgetModel(
           id: '3',
-          title: 'Fitness',
-          spentAmount: 1450.0,
-          limitAmount: 1550.0,
+          title: 'Gym',
+          spentAmount: 500.0,
+          limitAmount: 500.0,
           icon: Icons.fitness_center,
         ),
         BudgetModel(
           id: '4',
-          title: 'Food',
-          spentAmount: 3500.0,
-          limitAmount: 7000.0,
-          icon: Icons.restaurant,
+          title: 'Entertainment',
+          spentAmount: 300.0,
+          limitAmount: 600.0,
+          icon: Icons.movie,
         ),
         BudgetModel(
           id: '5',
-          title: 'Fuel',
-          spentAmount: 4500.0,
-          limitAmount: 4500.0,
-          icon: Icons.local_gas_station,
+          title: 'Shopping',
+          spentAmount: 800.0,
+          limitAmount: 1500.0,
+          icon: Icons.shopping_bag,
+        ),
+        BudgetModel(
+          id: '6',
+          title: 'Utilities',
+          spentAmount: 650.0,
+          limitAmount: 1000.0,
+          icon: Icons.receipt_long,
         ),
       ]);
 
@@ -59,9 +74,3 @@ class WalletNotifier extends StateNotifier<List<BudgetModel>> {
     return (budget.spentAmount / budget.limitAmount).clamp(0.0, 1.0);
   }
 }
-
-final walletProvider = StateNotifierProvider<WalletNotifier, List<BudgetModel>>(
-  (ref) {
-    return WalletNotifier();
-  },
-);
